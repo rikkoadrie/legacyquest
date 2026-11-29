@@ -423,7 +423,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v27)</div>
+<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v29)</div>
 <script>(function(){function show(t){var b=document.getElementById("boot");if(b){b.style.display="block";b.innerHTML+="<p style='color:#B0105E;font-weight:700;word-break:break-all'>"+String(t).replace(/</g,"&lt;")+"</p>"}}window.addEventListener("unhandledrejection",function(e){show("Error: "+(e.reason&&e.reason.message||e.reason))});window.onerror=function(m,u,l,c){var info="";try{var src=(window.__src||"").split("\n"),ln=src[l-1]||"",cc=Math.max(0,(c||1)-1),seg=ln.substr(Math.max(0,cc-50),100),codes="";for(var i=0;i<seg.length;i++){var k=seg.charCodeAt(i);if(k<32||k>126)codes+="["+k+"]"}info=" | teks: "+seg+" | kode aneh: "+codes+" | panjang baris: "+ln.length}catch(x){info=" | gagal baca: "+x.message}show("Error: "+m+" (baris "+l+", kolom "+c+")"+info)}})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -610,7 +610,7 @@ function render(){
 }
 
 const AICON={call:"phone",chat:"chat",ice:"snow",drop:"user",warm:"user",dive:"search",sync:"users",lsync:"users",spitch:"bolt",plus:"user",coop:"users",meet:"users",npa:"user",naa:"users",concept:"star",demo:"bolt",client:"bolt",ref:"user",post:"chat"};
-const DESC={"call": "Telepon 5 orang untuk bikin janji temu", "chat": "Chat 5 orang, dua arah, untuk bikin janji temu", "ice": "Kenalan tatap muka dengan orang baru, tanya seputar kesibukannya \u00b7 1 orang 1x seumur hidup", "drop": "Nama baru + WA/IG", "warm": "Ketemu untuk kenal kesibukan dan kebutuhan awal orangnya", "dive": "Tatap muka gali data dan kebutuhan", "sync": "Meeting direct partner", "lsync": "Meeting leader group", "spitch": "BTL pribadi", "plus": "Bawa capartner ke BTL", "coop": "Join field work", "meet": "Datang ke Elevate Sabtu 08.30", "npa": "Bantu calon partner dapat kode agent", "naa": "Partner direct closing pertama kali", "concept": "Edukasi asuransi ke calon nasabah", "demo": "Cerita ilustrasi \u00b7 per jenis produk", "client": "Closing \u00b7 per SPAJ", "ref": "Dapat referensi dan dikontak", "post": "Posting edukasi \u00b7 maks 200 XP/minggu"};
+const DESC={"call": "Telepon 5 orang untuk bikin janji temu", "chat": "Chat 5 orang, dua arah, untuk bikin janji temu", "ice": "Kenalan tatap muka dengan orang baru, tanya seputar kesibukannya \u00b7 1 orang 1x seumur hidup", "drop": "Nama baru + WA/IG", "warm": "Ketemu untuk kenal kesibukan dan kebutuhan awal orangnya", "dive": "Tatap muka gali data dan kebutuhan", "sync": "Personal talk direct partner atau meeting unit", "lsync": "Meeting leader group", "spitch": "BTL pribadi", "plus": "Bawa capartner ke BTL", "coop": "Join field work", "meet": "Datang ke Elevate Sabtu 08.30", "npa": "Bantu calon partner dapat kode agent", "naa": "Partner direct closing pertama kali", "concept": "Edukasi asuransi ke calon nasabah", "demo": "Cerita ilustrasi \u00b7 per jenis produk", "client": "Closing \u00b7 per SPAJ", "ref": "Dapat referensi dan dikontak", "post": "Posting edukasi \u00b7 maks 200 XP/minggu"};
 
 /* ---------- avatar (dari prototype) ---------- */
 const HC="#2A1608",HJ="#FF3E9A";
