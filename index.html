@@ -423,7 +423,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v33)</div>
+<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v34)</div>
 <script>(function(){function show(t){var b=document.getElementById("boot");if(b){b.style.display="block";b.innerHTML+="<p style='color:#B0105E;font-weight:700;word-break:break-all'>"+String(t).replace(/</g,"&lt;")+"</p>"}}window.addEventListener("unhandledrejection",function(e){show("Error: "+(e.reason&&e.reason.message||e.reason))});window.onerror=function(m,u,l,c){var info="";try{var src=(window.__src||"").split("\n"),ln=src[l-1]||"",cc=Math.max(0,(c||1)-1),seg=ln.substr(Math.max(0,cc-50),100),codes="";for(var i=0;i<seg.length;i++){var k=seg.charCodeAt(i);if(k<32||k>126)codes+="["+k+"]"}info=" | teks: "+seg+" | kode aneh: "+codes+" | panjang baris: "+ln.length}catch(x){info=" | gagal baca: "+x.message}show("Error: "+m+" (baris "+l+", kolom "+c+")"+info)}})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -530,7 +530,7 @@ function setPal(k,save){if(!PAL[k])k="teal";palK=k;mascColor(k);const v=PAL[k][1
 let TOK=null,D=null,tab="home",qTab="Hustle",tTab="week",gTab=null,cTab="stats",rFrom=null,rTo=null,SERR="",dqTry=false,lgM="",dqV="week",dqSel="",pickD="",busy=false,mode="login";
 try{TOK=localStorage.getItem("lqp_tok")}catch(e){}
 const GAS=typeof google!=="undefined"&&google.script&&google.script.run;
-const API_URL="https://script.google.com/macros/s/AKfycbx6FGFGSx5j0xncAYFGA6cOd18gxFJDNVCK_dBpg0j8JS9dwzDHtNmt-mo2ltmg_pxU/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbxA26gtphsxICx0NHNbEYSIkD-ATFKHDV1HgyJvFLaAe_G2A-wI68CbE4Dn2BeprkEd/exec";
 function call(action,payload){
   return new Promise(res=>{
     if(!GAS){
