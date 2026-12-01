@@ -423,7 +423,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v32)</div>
+<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v33)</div>
 <script>(function(){function show(t){var b=document.getElementById("boot");if(b){b.style.display="block";b.innerHTML+="<p style='color:#B0105E;font-weight:700;word-break:break-all'>"+String(t).replace(/</g,"&lt;")+"</p>"}}window.addEventListener("unhandledrejection",function(e){show("Error: "+(e.reason&&e.reason.message||e.reason))});window.onerror=function(m,u,l,c){var info="";try{var src=(window.__src||"").split("\n"),ln=src[l-1]||"",cc=Math.max(0,(c||1)-1),seg=ln.substr(Math.max(0,cc-50),100),codes="";for(var i=0;i<seg.length;i++){var k=seg.charCodeAt(i);if(k<32||k>126)codes+="["+k+"]"}info=" | teks: "+seg+" | kode aneh: "+codes+" | panjang baris: "+ln.length}catch(x){info=" | gagal baca: "+x.message}show("Error: "+m+" (baris "+l+", kolom "+c+")"+info)}})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -527,7 +527,7 @@ function mascColor(k){
 let palK="teal";
 function setPal(k,save){if(!PAL[k])k="teal";palK=k;mascColor(k);const v=PAL[k][1],R=document.documentElement;for(const x in v)R.style.setProperty(x,v[x]);["pk","tl","yl","og","pu","dk"].forEach(n=>{const h=hx(v["--"+n]);R.style.setProperty("--"+n+"r",h.join(","))});R.setAttribute("data-dk",PAL[k][2]?"1":"0");try{const mt=document.querySelector("meta[name=theme-color]");if(mt)mt.setAttribute("content",v["--bgA"])}catch(e){}if(save){try{localStorage.setItem("lq_pal",k)}catch(e){}}}
 /* ===== LegacyQuest Pilot: aplikasi ===== */
-let TOK=null,D=null,tab="home",qTab="Hustle",tTab="week",gTab=null,cTab="stats",rFrom=null,rTo=null,lgM="",dqV="week",dqSel="",pickD="",busy=false,mode="login";
+let TOK=null,D=null,tab="home",qTab="Hustle",tTab="week",gTab=null,cTab="stats",rFrom=null,rTo=null,SERR="",dqTry=false,lgM="",dqV="week",dqSel="",pickD="",busy=false,mode="login";
 try{TOK=localStorage.getItem("lqp_tok")}catch(e){}
 const GAS=typeof google!=="undefined"&&google.script&&google.script.run;
 const API_URL="https://script.google.com/macros/s/AKfycbx6FGFGSx5j0xncAYFGA6cOd18gxFJDNVCK_dBpg0j8JS9dwzDHtNmt-mo2ltmg_pxU/exec";
@@ -548,7 +548,7 @@ function act(action,payload,quiet){const j=chain.then(()=>doAct(action,payload,q
 async function doAct(action,payload,quiet){
   pend++;document.body.classList.add("wait");
   const r=await call(action,payload);pend--;if(!pend)document.body.classList.remove("wait");
-  if(r.error){if(r.login){TOK=null;try{localStorage.removeItem("lqp_tok");localStorage.removeItem("lqp_cache")}catch(e){}D=null;showLogin();return null}
+  if(r.error){SERR=String(r.error).slice(0,160);if(r.login){TOK=null;try{localStorage.removeItem("lqp_tok");localStorage.removeItem("lqp_cache")}catch(e){}D=null;showLogin();return null}
     if(!quiet)toast(r.error);return {error:r.error}}
   if(r.token){TOK=r.token;try{localStorage.setItem("lqp_tok",TOK)}catch(e){}}
   D=r;try{localStorage.setItem("lqp_cache",JSON.stringify(r))}catch(e){}return r;
@@ -1007,7 +1007,8 @@ function rincian(s){const C=[["Hustle","var(--tl)"],["Squad","var(--pk)"],["Solo
 const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const DQC=["Lock In","Brain Buff","Real Talk","Save Point"];
 function dqCard(s){
-  if(!D.dq)return`<div class="p" style="margin-top:12px"><div class="lbl">REKAP DAILY QUEST</div><div class="note">Server belum diperbarui. Pasang Code.gs terbaru (Deploy \u2192 Manage deployments \u2192 pensil \u2192 New version \u2192 Deploy), lalu buka ulang aplikasi.</div></div>`;
+  if(!D.dq){if(!dqTry){dqTry=true;act("state",null,0).then(()=>{if(Q("#s-log").classList.contains("on"))rLog()})}}
+  if(!D.dq)return`<div class="p" style="margin-top:12px"><div class="lbl">REKAP DAILY QUEST</div><div class="note">Server versi: ${D.ver||"lama (tanpa penanda)"}${SERR?" \u00b7 Error terakhir: "+esc(SERR):""}. Server belum diperbarui. Pasang Code.gs terbaru (Deploy \u2192 Manage deployments \u2192 pensil \u2192 New version \u2192 Deploy), lalu buka ulang aplikasi.</div></div>`;
   const today=D.today,dt=k=>new Date(k+"T00:00:00Z"),ky=d=>d.toISOString().slice(0,10);
   let days=[];
   if(dqV==="week"){const d0=dt(today),off=(d0.getUTCDay()+6)%7;for(let i=0;i<7;i++){days.push(ky(new Date(d0.getTime()+(i-off)*864e5)))}}
