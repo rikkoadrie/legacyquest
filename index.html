@@ -423,7 +423,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v34)</div>
+<div id="boot" style="padding:20px;font:16px system-ui;color:#12082A">Memuat LegacyQuest... (v36)</div>
 <script>(function(){function show(t){var b=document.getElementById("boot");if(b){b.style.display="block";b.innerHTML+="<p style='color:#B0105E;font-weight:700;word-break:break-all'>"+String(t).replace(/</g,"&lt;")+"</p>"}}window.addEventListener("unhandledrejection",function(e){show("Error: "+(e.reason&&e.reason.message||e.reason))});window.onerror=function(m,u,l,c){var info="";try{var src=(window.__src||"").split("\n"),ln=src[l-1]||"",cc=Math.max(0,(c||1)-1),seg=ln.substr(Math.max(0,cc-50),100),codes="";for(var i=0;i<seg.length;i++){var k=seg.charCodeAt(i);if(k<32||k>126)codes+="["+k+"]"}info=" | teks: "+seg+" | kode aneh: "+codes+" | panjang baris: "+ln.length}catch(x){info=" | gagal baca: "+x.message}show("Error: "+m+" (baris "+l+", kolom "+c+")"+info)}})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -901,6 +901,24 @@ function rTown(){
   needFotos(a.concat([mine]));
 }
 function guildPeople(){const r=[];if(D.crew)D.crew.list.forEach(p=>r.push(p));if(D.guildTim)D.guildTim.list.forEach(p=>r.push(p));return r}
+function gDq(p){
+  if(!p.dq)return"";
+  const today=D.today,dt=k=>new Date(k+"T00:00:00Z"),ky=d=>d.toISOString().slice(0,10),d0=dt(today),off=(d0.getUTCDay()+6)%7,sh=gDV==="prev"?-7:0;
+  const days=[0,1,2,3,4,5,6].map(i=>ky(new Date(d0.getTime()+(i-off+sh)*864e5))),wk=["Sen","Sel","Rab","Kam","Jum","Sab","Min"],first=p.fa||"9999";
+  const ok=k=>k<=today&&k>=first&&p.dq[k],nOf=k=>{const v=p.dq[k];return v?(v[0]>0)+v[1]+v[2]+v[3]:-1};
+  let full=0,xp=0,miss=[0,0,0,0],cnt=0;
+  days.forEach(k=>{if(!ok(k))return;cnt++;const v=p.dq[k];xp+=v[5]||0;if(nOf(k)===4)full++;[v[0]>0,v[1],v[2],v[3]].forEach((x,i)=>{if(!x)miss[i]++})});
+  const worst=miss.indexOf(Math.max(...miss)),tile=(l,v,c)=>`<div class="p" style="flex:1;padding:8px;background:${c}"><div class="lbl" style="font-size:10px">${l}</div><div class="d" style="font-size:20px">${v}</div></div>`;
+  const box=(k,i)=>{const o=ok(k),n=o?nOf(k):-1,bg=!o?"#F1ECF8":n===4?"var(--tl)":n>=2?"var(--yl)":"var(--pk)";
+    return `<button data-gdd="${k}" aria-label="${fmtTgl(k)}, ${o?n+" dari 4":"belum ada data"}" style="border:${k===gDS?"3px solid var(--ink)":"2px solid transparent"};background:${bg};border-radius:10px;padding:4px 0;min-height:44px;font:inherit;cursor:pointer;color:var(--ink)"><div style="font-size:10px;font-weight:800">${wk[i]}</div><div style="font-weight:900;font-size:13px">${o?n+"/4":"-"}</div></button>`};
+  let det="";
+  if(gDS&&days.includes(gDS)){const k=gDS,o=ok(k),v=p.dq[k]||[0,0,0,0,0],st=[v[0]>0,v[1],v[2],v[3]],tx=[v[0]>0?`${num(v[0])} XP`:"BELUM",v[1]?"SELESAI":"BELUM",v[2]?"SELESAI":`${v[4]}/2`,v[3]?"SELESAI":"BELUM"];
+    det=`<div class="p cr c3" style="margin-top:8px"><div class="lbl">${fmtTgl(k).toUpperCase()} \u00b7 ${st.filter(Boolean).length} DARI 4</div>`+(o?`<div style="margin-top:4px">${DQC.map((n,i)=>`<div class="dr"><span class="chk ${st[i]?"on":""}">${st[i]?ic("check",16):""}</span><span class="n" style="${st[i]?"text-decoration:line-through":""}">${n}</span><span class="st">${tx[i]}</span></div>`).join("")}</div>`:`<div class="note">Belum ada data untuk tanggal ini.</div>`)+`</div>`}
+  const seg=(k,l)=>`<button class="cc" data-gdv="${k}" style="margin:0;flex:1;${gDV===k?"background:var(--tl);box-shadow:inset 0 0 0 3px var(--ink)":""}">${l}</button>`;
+  return `<div class="lbl" style="margin:4px 0 0">DAILY QUEST</div><div style="display:flex;gap:6px;margin:6px 0">${seg("cur","Minggu ini")}${seg("prev","Minggu lalu")}</div>
+  <div style="display:flex;gap:6px">${tile("HARI PENUH",full+"/"+(cnt||0),"var(--tl)")}${tile("TIKET",full,"var(--yl)")}${tile("XP",num(xp),"var(--pk)")}</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px">${days.map(box).join("")}</div>
+  ${cnt&&miss[worst]?`<div class="note">Paling sering terlewat: ${DQC[worst]} (${miss[worst]}x)</div>`:""}${det}`}
 function gRow(p,o){
   const xp=p.xp||0,pc=Math.min(100,Math.round(100*xp/(D.target||2500))),open=gOpen===p.kode&&o.tap,dn=["S","S","R","K","J","S","M"];
   const last=p.diam===0?"Hari ini":p.diam===1?"Kemarin":p.diam>=99?"Belum mencatat":p.diam+" hari lalu";
@@ -913,7 +931,7 @@ function gRow(p,o){
    <div style="display:flex;gap:3px">${(p.hr||[]).map((d,k)=>`<span class="gdy ${d?"on":""}">${dn[k]}</span>`).join("")}</div></div>
   <div style="flex:none;text-align:right"><div class="d" style="font-size:20px;line-height:1">${num(xp)}</div><div style="font-size:11px;font-weight:700;color:var(--mut)">XP</div><div style="font-size:12px;font-weight:800;margin-top:6px">${pc}%</div>
    <div class="gbar"><i style="width:${pc}%"></i></div></div>
-  ${open?`<div style="flex-basis:100%;border-top:2px dashed var(--dk);padding-top:6px">${(p.log||[]).length?p.log.map(l=>`<div style="padding:4px 0;font-size:13px"><b>${esc(l[0])}</b> \u00b7 ${esc(l[1])}${l[2]?`<span style="color:var(--mut)"> \u00b7 ${esc(l[2])}</span>`:""}</div>`).join(""):`<div class="note">Belum ada catatan minggu ini.</div>`}</div>`:""}</div>`;
+  ${open?`<div style="flex-basis:100%;border-top:2px dashed var(--dk);padding-top:6px">${gDq(p)}${D.me.peran==="admin"?"":(p.log||[]).length?`<div class="lbl" style="margin:10px 0 2px">CATATAN MINGGU INI</div>`+p.log.map(l=>`<div style="padding:4px 0;font-size:13px"><b>${esc(l[0])}</b> \u00b7 ${esc(l[1])}${l[2]?`<span style="color:var(--mut)"> \u00b7 ${esc(l[2])}</span>`:""}</div>`).join(""):`<div class="note">Belum ada catatan minggu ini.</div>`}</div>`:""}</div>`;
 }
 
 /* ---------- Info Game ---------- */
@@ -1023,8 +1041,8 @@ function dqCard(s){
   const box=([k,lb])=>{const o=ok(k),n=o?nOf(k):-1,bg=!o?"#F1ECF8":n===4?"var(--tl)":n>=2?"var(--yl)":"var(--pk)";
     return `<button data-dq="${k}" aria-label="${fmtTgl(k)}, ${o?n+" dari 4":"belum ada data"}" style="border:${k===dqSel?"3px solid var(--ink)":"2px solid transparent"};background:${bg};border-radius:10px;padding:4px 0;min-height:44px;font:inherit;cursor:pointer;color:var(--ink)"><div style="font-size:10px;font-weight:800">${lb}</div><div style="font-weight:900;font-size:13px">${o?n+"/4":"-"}</div></button>`};
   let det="";
-  if(dqSel&&days.includes(dqSel)){const k=dqSel,o=ok(k),v=D.dq[k]||[0,0,0,0,0],st=[v[0]>0,v[1],v[2],v[3]],tx=[v[0]>0?`Target ${num(v[0])} XP`:"Belum dikunci",v[1]?"Selesai":"Belum",`${v[4]} dari 2 orang`,v[3]?"Sudah ada catatan":"Belum ada catatan hari itu"];
-    det=`<div class="p" style="margin-top:8px"><div class="lbl">${fmtTgl(k)}</div>`+(o?DQC.map((n,i)=>`<div class="row" style="min-height:44px;padding:6px 10px"><span class="t"><b style="font-size:14px">${n}</b><span>${tx[i]}</span></span><b style="font-size:20px;color:${st[i]?"var(--tl)":"var(--pk)"}">${st[i]?"\u2713":"\u2717"}</b></div>`).join(""):`<div class="note">Belum ada data untuk tanggal ini.</div>`)+`</div>`}
+  if(dqSel&&days.includes(dqSel)){const k=dqSel,o=ok(k),v=D.dq[k]||[0,0,0,0,0],st=[v[0]>0,v[1],v[2],v[3]],tx=[v[0]>0?`${num(v[0])} XP`:"BELUM",v[1]?"SELESAI":"BELUM",v[2]?"SELESAI":`${v[4]}/2`,v[3]?"SELESAI":"BELUM"];
+    det=`<div class="p cr c3" style="margin-top:8px"><div class="lbl">${fmtTgl(k).toUpperCase()} \u00b7 ${st.filter(Boolean).length} DARI 4</div>`+(o?`<div style="margin-top:4px">${DQC.map((n,i)=>`<div class="dr"><span class="chk ${st[i]?"on":""}">${st[i]?ic("check",16):""}</span><span class="n" style="${st[i]?"text-decoration:line-through":""}">${n}</span><span class="st">${tx[i]}</span></div>`).join("")}</div>`:`<div class="note">Belum ada data untuk tanggal ini.</div>`)+`</div>`}
   const seg=(k,l)=>`<button class="cc" data-dqv="${k}" style="margin:0;flex:1;${dqV===k?"background:var(--tl);box-shadow:inset 0 0 0 3px var(--ink)":""}">${l}</button>`;
   return `<div class="p" style="margin-top:12px"><div class="lbl">REKAP DAILY QUEST</div><div style="display:flex;gap:6px;margin:8px 0">${seg("week","Minggu ini")}${seg("month","Bulan ini")}</div>
   <div style="display:flex;gap:6px">${tile("HARI PENUH",full+"/"+(dqV==="week"?7:cnt||0),"var(--tl)")}${tile("TIKET",full,"var(--yl)")}${tile("XP",num(xp),"var(--pk)")}</div>
@@ -1225,7 +1243,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function countUp(el,to,ms){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.p||"")+rp(Math.round(to*e));if(k<1)requestAnimationFrame(f)})(t0)}
 /* ---------- Town Hall ---------- */
 /* ---------- Guild Map ---------- */
-let gOpen="";
+let gOpen="",gDV="cur",gDS="";
 function rGuild(){
   const G=D.guildTim;
   if(G){const L=G.list,tot=L.reduce((x,p)=>x+p.xp,0),act=L.filter(p=>p.diam===0).length;
@@ -1239,10 +1257,10 @@ function rGuild(){
   const mine=L.filter(p=>p.peran!=="leader"&&p.langsung),under=ld.map(l=>[l,L.filter(p=>p.peran!=="leader"&&p.via===l.nama)]);
   Q("#s-guild").innerHTML=`<div class="p og" style="margin-bottom:6px"><div class="lbl">GUILD MAP \u00b7 SELURUH TIM \u00b7 MINGGU INI</div><div class="d" style="font-size:34px;line-height:1.1;margin-top:4px">${num(tot)} XP</div><div style="font-weight:700;font-size:13px;margin-top:2px">${L.length} orang \u00b7 ${act} sudah mencatat hari ini</div></div>
   <div class="p yl" style="margin-bottom:6px">${alert.length?`<div class="lbl">PERLU DISAPA</div>`+alert.slice(0,5).map(x=>`<div style="font-weight:700;font-size:15px;margin-top:2px">${esc(x.nama)} \u00b7 ${esc(x.why.toLowerCase())}</div>`).join(""):`<div class="lbl">SEMUA AMAN</div>`}</div>
-  <div class="lbl" style="margin:10px 2px 6px">${D.me.peran==="admin"?"PERINGKAT TIM":"TAP NAMA UNTUK LIHAT CATATAN"}</div>`
-  +(ld.length?sec("LEADER DI BAWAH KAMU")+under.map(([l,ps])=>gRow(l,{tap:D.me.peran!=="admin"?1:0,tag:1})+(ps.length?`<div style="margin:-2px 0 8px 14px;padding:8px 8px 2px;border-left:6px solid var(--pu);background:rgba(91,42,168,.08)"><div class="lbl" style="margin:0 0 6px;color:var(--pu)">TIM ${esc(l.nama.split(/[ &]+/)[0].toUpperCase())} \u00b7 ${ps.length} PARTNER \u00b7 ${num(ps.reduce((s,p)=>s+(p.xp||0),0))} XP</div>${ps.map(p=>gRow(p,{tap:D.me.peran!=="admin"?1:0})).join("")}</div>`:"")).join(""):"")
-  +(mine.length?sec("PARTNER LANGSUNG KAMU")+mine.map(p=>gRow(p,{tap:D.me.peran!=="admin"?1:0})).join(""):"")
-  +`<div class="note">${D.me.peran==="admin"?"Admin hanya melihat XP dan hari aktif. Catatan pribadi tidak terlihat.":"Leader melihat seluruh keturunannya, lengkap dengan catatan."}</div>`;
+  <div class="lbl" style="margin:10px 2px 6px">${D.me.peran==="admin"?"TAP NAMA UNTUK LIHAT DAILY QUEST":"TAP NAMA UNTUK LIHAT DAILY QUEST DAN CATATAN"}</div>`
+  +(ld.length?sec("LEADER DI BAWAH KAMU")+under.map(([l,ps])=>gRow(l,{tap:1,tag:1})+(ps.length?`<div style="margin:-2px 0 8px 14px;padding:8px 8px 2px;border-left:6px solid var(--pu);background:rgba(91,42,168,.08)"><div class="lbl" style="margin:0 0 6px;color:var(--pu)">TIM ${esc(l.nama.split(/[ &]+/)[0].toUpperCase())} \u00b7 ${ps.length} PARTNER \u00b7 ${num(ps.reduce((s,p)=>s+(p.xp||0),0))} XP</div>${ps.map(p=>gRow(p,{tap:1})).join("")}</div>`:"")).join(""):"")
+  +(mine.length?sec("PARTNER LANGSUNG KAMU")+mine.map(p=>gRow(p,{tap:1})).join(""):"")
+  +`<div class="note">${D.me.peran==="admin"?"Admin melihat XP, hari aktif, dan rekap Daily Quest. Catatan pribadi tidak terlihat.":"Leader melihat seluruh keturunannya, lengkap dengan catatan."}</div>`;
 }
 
 /* ---------- Daftar Nama ---------- */
@@ -1360,7 +1378,9 @@ document.addEventListener("click",async e=>{
   if(t.closest(".vlock")){toast("Belum ada tiket. Selesaikan 4 centang Daily Quest dulu");return}
   if(t.closest("#vstage")&&(t.closest(".vW")||t.closest("#vDoor"))){if(Q("#spinGo")&&Q("#spinGo").dataset.close){render();return}if(D.tiket>0&&!spinning)doSpin();else if(!spinning)toast("Belum ada tiket");return}
   if(b=t.closest("[data-cair]")){const [k,m]=b.dataset.cair.split("|"),pp=(D.admin||[]).find(x=>x.kode===k);if(!pp)return;modal(`<div class="d" style="font-size:20px">${m==="cair"?"Cairkan":"Hanguskan"} saldo?</div><div class="note">${esc(pp.nama)} \u00b7 ${rp(pp.saldo)}. ${m==="cair"?"Tandai sudah dibayar di Elevate.":"Tandai tidak hadir, saldo jadi nol."} Tidak bisa dibatalkan.</div><div style="display:flex;gap:6px;margin-top:12px"><button class="btn sm" id="mNo" style="flex:1;background:#fff">Batal</button><button class="btn sm pk" id="mYes" style="flex:1">Ya</button></div>`);Q("#mNo").onclick=closeModal;Q("#mYes").onclick=async()=>{closeModal();const r=await act("cair",{kode:k,mode:m});if(r&&!r.error)toast("Tercatat");render()};return}
-  if(b=t.closest("[data-gm]")){gOpen=gOpen===b.dataset.gm?"":b.dataset.gm;rGuild();return}
+  if(b=t.closest("[data-gdv]")){gDV=b.dataset.gdv;gDS="";rGuild();return}
+  if(b=t.closest("[data-gdd]")){gDS=gDS===b.dataset.gdd?"":b.dataset.gdd;rGuild();return}
+  if(b=t.closest("[data-gm]")){gOpen=gOpen===b.dataset.gm?"":b.dataset.gm;gDS="";rGuild();return}
   if(b=t.closest("[data-tt]")){tTab=b.dataset.tt;rTown();return}
   if(b=t.closest("[data-tg]")){gTab=b.dataset.tg;rTown();return}
   if(t.closest("#addNama")){nameForm(null);return}
